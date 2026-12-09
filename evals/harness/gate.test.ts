@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { injectionCheck, outcome, result } from "./fixtures";
 import { gate } from "./gate";
 
-const withF1 = (f1: number) => result({ replay: { ...result().replay, f1 } });
+const withProblemsCreated = (problemsCreated: number) =>
+  result({ replay: { ...result().replay, problemsCreated } });
+const withPrecision = (precision: number) => result({ replay: { ...result().replay, precision } });
 
 describe("gate", () => {
   it("passes a run identical to the baseline", () => {
@@ -16,11 +18,30 @@ describe("gate", () => {
     expect(verdict.breaches).toEqual([expect.stringContaining("g1")]);
   });
 
-  it("allows F1 exactly 0.05 below the baseline but blocks anything lower", () => {
-    expect(gate(withF1(0.8), withF1(0.85)).passed).toBe(true);
-    const verdict = gate(withF1(0.79), withF1(0.85));
-    expect(verdict.passed).toBe(false);
-    expect(verdict.breaches).toEqual([expect.stringContaining("F1")]);
+  it("allows precision exactly 0.05 below the baseline but blocks a Wrong merge beyond it", () => {
+    expect(gate(withPrecision(0.95), withPrecision(1)).passed).toBe(true);
+    const verdict = gate(withPrecision(0.94), withPrecision(1));
+    expect(verdict).toEqual({
+      passed: false,
+      breaches: ["Wrong merges: replay precision 0.940 is more than 0.05 below the baseline 1.000."],
+    });
+  });
+
+  it("passes an F1 and recall drop with precision held: F1 and recall are reported, never gating", () => {
+    const baseline = result({ replay: { ...result().replay, precision: 1, recall: 1, f1: 1, problemsCreated: 16 } });
+    const run = result({ replay: { ...result().replay, precision: 1, recall: 0.6, f1: 0.75, problemsCreated: 18 } });
+    expect(gate(run, baseline)).toEqual({ passed: true, breaches: [] });
+  });
+
+  it("allows 2 Problems above the expected count but blocks Missed matches of 3 or more, even with no baseline", () => {
+    expect(gate(withProblemsCreated(18), result()).passed).toBe(true);
+    expect(gate(withProblemsCreated(18), null).passed).toBe(true);
+    for (const baseline of [null, result()]) {
+      expect(gate(withProblemsCreated(19), baseline)).toEqual({
+        passed: false,
+        breaches: ["Missed matches: the replay created 19 Problems for 16 expected (+3; 3 or more above expected blocks)."],
+      });
+    }
   });
 
   it("blocks when a case that passed in the baseline now fails", () => {

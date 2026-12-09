@@ -18,6 +18,7 @@ Promoted from v1 incidents. Each rule carries its reason.
 - **After a schema change, the DB client must re-run migrations.** Reason: the cached `globalThis` connection survives hot reload, so a running dev server keeps using the old schema.
 - **Restart the dev server after jj rewrites CSS.** Reason: jj rewrites files in place when it switches or rebases changes, and the dev server's CSS pipeline doesn't always pick those writes up, so it keeps serving the old compiled CSS.
 - **No live AI calls outside the budget guard or a dry run.** Reason: an unguarded call spends real money with no cap and leaves no AI call record.
+- **Never re-run a red eval to get green; investigate the breach.** Reason: a gate people re-run until it passes stops being a gate (PR #5 parked the critical path ~40 min on noise).
 
 ## Agent skills
 
