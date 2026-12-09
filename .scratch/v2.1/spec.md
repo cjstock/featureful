@@ -61,7 +61,7 @@ v2.1 lands on `v2`, and then the open `v2` → `main` PR merges before the inter
 18. As an interviewer, I want each case's `source` to say truthfully who drafted and who approved it, so that nothing claims the human wrote cases they only reviewed.
 19. As the developer, I want one real `eval:pull` cycle from the seeded demo's Move and Split reviews, so that the Regression-case pipeline is proven end to end and the regression file isn't empty.
 20. As an interviewer, I want those Regression cases labelled as coming from a seeded demo Match review, so that I know the pipeline is real but the reviewer was seeded.
-21. As the developer, I want the eval's per-run cap raised from 60 to 120 calls, with the $1 cost cap unchanged, so that the grown set (~89 calls) can run while cost stays the real limit.
+21. As the developer, I want the eval's per-run cap raised from 60 to 120 calls and from $1 to $1.50, so that the grown set (~89 calls) can run while cost stays the real limit. (The $1.50 cost cap was decided by the human on 2026-12-08 at 21:44: the pre-run worst case is ~$1.08–1.26, while a likely run costs ~$0.40–0.46.)
 22. As the developer, I want exactly one re-baseline, on v2, in the PR that grows the set, with the cost rise explained, so that the cost gate measures against the right thing.
 
 ### Prompt safety
@@ -118,7 +118,7 @@ v2.1 lands on `v2`, and then the open `v2` → `main` PR merges before the inter
     - "agent-drafted, human-approved 2026-12-09"
     - "seeded demo Match review (answer key)"
   - The mix: golden 10, boundary 15, adversarial 15, failure 10. Golden and adversarial are `must`. All are fixed cases.
-- **Eval meter cap:** 120 calls or $1 per run (was 60 or $1).
+- **Eval meter cap:** 120 calls or $1.50 per run (was 60 or $1). The human raised the cost cap to $1.50 on 2026-12-08 at 21:44, because the grown set's pre-run worst case (~$1.08–1.26) exceeded $1 while a likely run costs ~$0.40–0.46. The $3 effort cap and the $0.48 reserve for #14 are unchanged.
 - **Re-baseline:** once, in the case-growth PR, recorded from its own run, after delimiting has merged. If growth is cut short, the re-baseline still happens with whatever cases are ready.
 - **Customer-text tags:**
   - Two new tags, Problem title and Problem need, join the request-title, request-description and Evidence tags.
@@ -171,7 +171,7 @@ v2.1 lands on `v2`, and then the open `v2` → `main` PR merges before the inter
   - the timeline spread holds
 
   Prior art: the review-metrics tests.
-- **Eval set:** the cases test validates every case's kind (including `failure`) and `source`, and checks ≥ 50 hand cases. The meter test asserts the 120-call / $1 cap. Prior art: the existing cases and meter tests.
+- **Eval set:** the cases test validates every case's kind (including `failure`) and `source`, and checks ≥ 50 hand cases. The meter test asserts the 120-call / $1.50 cap. Prior art: the existing cases and meter tests.
 - **Not tested:** the ADR, the ledger, the model-rationale note and `engines` (docs and config), and the real seed run (a one-off task, checked by eye on `/review`).
 - **The eval itself:** the delimiting and case-growth PRs run the CI eval. The case-growth PR is also the re-baseline.
 

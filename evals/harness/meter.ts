@@ -4,7 +4,8 @@ import type { Meter } from "@/lib/ai-meter";
 
 /**
  * The eval's local AI-call meter: the per-run meter (`src/lib/ai-meter.ts`, shared with the seed)
- * capped at 60 calls or $1. `aiGenerate` hands it each call's worst case (`worstCaseCost`: prompt
+ * capped at 120 calls or $1.50 (60 calls or $1 until v2.1 grew the fixed set to 50 hand cases plus Regression
+ * cases). `aiGenerate` hands it each call's worst case (`worstCaseCost`: prompt
  * chars ÷ 3 at the dearer input price, plus the module's output cap, 1,000 tokens for the Matcher
  * and 1,500 for the Evaluator, at the output price) before sending, and what the call actually
  * cost after.
@@ -15,7 +16,7 @@ export { CapReachedError, createMeter, type Meter } from "@/lib/ai-meter";
 /** A per-run cap on AI calls and spend. */
 export type EvalCap = RunCap;
 
-export const EVAL_CAP: EvalCap = { maxCalls: 60, maxCostUsd: 1 };
+export const EVAL_CAP: EvalCap = { maxCalls: 120, maxCostUsd: 1.5 };
 
 /**
  * For an offline estimate: counts every call at its worst case, under the same cap rule as a live

@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { CapReachedError, createMeter, worstCaseMeter } from "./meter";
+import { CapReachedError, createMeter, EVAL_CAP, worstCaseMeter } from "./meter";
+
+describe("EVAL_CAP", () => {
+  it("caps a run at 120 AI calls or $1.50 (v2.1: the grown set's pre-run worst case is ~$1.08–1.26)", () => {
+    expect(EVAL_CAP).toEqual({ maxCalls: 120, maxCostUsd: 1.5 });
+  });
+});
 
 describe("createMeter", () => {
   it("adds up calls and cost", () => {

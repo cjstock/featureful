@@ -118,7 +118,7 @@ npm run lint        # ESLint
 fixed-state cases in `evals/matcher/cases.ts` against the real Matcher, scores
 them, and gates the result against `evals/baseline.json`. It costs money
 (about 40 Matcher calls), so it is never part of `npm test`; it estimates its
-cost first and stops at 60 AI calls or $1 per run. Its Matcher calls go through
+cost first and stops at 120 AI calls or $1.50 per run. Its Matcher calls go through
 `aiGenerate` with source `eval`, and their AI call records stay in the run's
 in-memory database.
 

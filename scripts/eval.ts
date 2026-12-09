@@ -4,7 +4,7 @@
  * scores them, gates against evals/baseline.json and prints a report (also
  * appended to $GITHUB_STEP_SUMMARY in CI).
  *
- *   npm run eval                       # live: calls the Anthropic API (~40 Matcher calls, 2 Evaluator calls)
+ *   npm run eval                       # live: calls the Anthropic API (26 replay + 1 per fixed case Matcher calls, 2 Evaluator calls)
  *   npm run eval -- --estimate         # offline: estimate the live run's cost, no AI calls
  *   npm run eval -- --write-baseline   # live, then write evals/baseline.json (explicit only)
  *
@@ -13,7 +13,7 @@
  * goes to the run's own in-memory database (never data/). Every run first
  * estimates its worst-case cost offline (each call's prompt plus a full answer at
  * the module's output cap) and refuses to start if that could pass the per-run
- * cap (60 AI calls or $1). During the run each call's output is capped (config:
+ * cap (120 AI calls or $1.50). During the run each call's output is capped (config:
  * 1,000 tokens for the Matcher, 1,500 for the Evaluator), and the meter refuses
  * any call whose worst case would pass the cap. Never part of `npm test`.
  */

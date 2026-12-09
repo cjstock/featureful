@@ -55,6 +55,15 @@ describe("gate", () => {
     expect(gate(failing, failing).passed).toBe(true);
   });
 
+  it("lets a new failure case fail until it has passed in the baseline, then blocks if it fails", () => {
+    const failing = outcome("f1", "new", 1, { kind: "failure" });
+    expect(gate(result({ cases: [failing] }), result({ cases: [] })).passed).toBe(true);
+    const passedBefore = result({ cases: [outcome("f1", "new", "new", { kind: "failure" })] });
+    const verdict = gate(result({ cases: [failing] }), passedBefore);
+    expect(verdict.passed).toBe(false);
+    expect(verdict.breaches).toEqual(["Case f1 passed in the baseline and now fails: expected new Problem, got Problem #1."]);
+  });
+
   it("allows cost up to 25% over the baseline but blocks more", () => {
     expect(gate(result({ costUsd: 0.25 }), result({ costUsd: 0.2 })).passed).toBe(true);
     const verdict = gate(result({ costUsd: 0.26 }), result({ costUsd: 0.2 }));
