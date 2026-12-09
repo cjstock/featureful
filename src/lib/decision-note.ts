@@ -5,6 +5,7 @@ import { problems, STATUSES, type Status } from "@/db/schema";
 import { aiGenerate, type AiCaller } from "@/lib/ai";
 import { AI_MAX_OUTPUT_TOKENS } from "@/lib/config";
 import { getBrief } from "@/lib/brief-writer";
+import { customerTextRule, tagCustomerText } from "@/lib/customer-text";
 import { formatEvidence, type PromptEvidence } from "@/lib/evidence-prompt";
 import { getProblem, listEvidence } from "@/lib/problems";
 import { STATUS_LABELS } from "@/lib/statuses";
@@ -57,7 +58,9 @@ Write 2–4 short sentences, in plain friendly prose, addressed to Customers ("y
 - Give the honest reason, grounded in the Decision brief (if given) and the Evidence. For Declined, be respectful and, where sensible, mention a workaround or what could change the decision.
 - Never promise dates, never reveal internal scores, weights, Priority numbers, other customers' names or internal deliberation, and never quote Evidence verbatim.
 
-Put only the note text in the "note" field: no greeting, no sign-off, no markdown headings.`;
+Put only the note text in the "note" field: no greeting, no sign-off, no markdown headings.
+
+${customerTextRule("evidence", "problem_title", "problem_need", "decision_brief")}`;
 
 export interface NoteDrafterInput {
   problem: { title: string; need: string; status: Status; decisionNote: string | null };
@@ -90,15 +93,17 @@ export async function runNoteDrafter(
     related: { type: "problem", id: problemId },
     system: SYSTEM,
     prompt: [
-      `Problem: ${problem.title}`,
-      `Need: ${problem.need}`,
+      `Problem: ${tagCustomerText("problem_title", problem.title)}`,
+      `Need: ${tagCustomerText("problem_need", problem.need)}`,
       `Current Status: ${STATUS_LABELS[problem.status]}`,
       `New Status: ${STATUS_LABELS[targetStatus]}`,
+      // PM-written (the PM saved it), so untagged.
       problem.decisionNote ? `Previous Decision note: ${problem.decisionNote}` : null,
       "",
-      `Decision brief:\n${brief ?? "(no brief generated; rely on the Problem and its Evidence)"}`,
+      // AI-written from Evidence, with verbatim quotes, so tagged.
+      `Decision brief:\n${brief === null ? "(no brief generated; rely on the Problem and its Evidence)" : tagCustomerText("decision_brief", brief)}`,
       "",
-      formatEvidence(evidence),
+      formatEvidence(evidence, { delimit: true }),
     ]
       .filter((line) => line !== null)
       .join("\n"),
