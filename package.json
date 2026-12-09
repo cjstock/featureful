@@ -56,6 +56,6 @@
     "better-sqlite3@13.1.1": true
   },
   "engines": {
-    "node": ">=22"
+    "node": ">=26"
   }
 }

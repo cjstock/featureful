@@ -6,7 +6,7 @@ Requests into underlying Problems, scores them, and helps a PM decide. See `GLOS
 
 ## Prerequisites
 
-- Node.js 22 or newer (developed on Node 26) and npm
+- Node.js 26 or newer (what CI tests) and npm
 - An Anthropic API key
 
 ## Install
@@ -88,7 +88,9 @@ ADR 0003.)
 
 ## AI calls
 
-Every AI call (the Matcher, the Evaluator and the two writers) goes through
+Every AI call (the Matcher, the Evaluator and the two writers) uses one model;
+[docs/ai-models.md](docs/ai-models.md) gives the rationale per module and when a
+cheaper model would be tried. Every AI call goes through
 `aiGenerate` in `src/lib/ai.ts`, the only file allowed to import the AI SDK
 (ESLint enforces it). Each attempt is sent once, without retries, with an
 output cap per module (`AI_MAX_OUTPUT_TOKENS` in `src/lib/config.ts`), and
