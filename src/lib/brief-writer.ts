@@ -4,6 +4,7 @@ import type { Db } from "@/db";
 import { problems } from "@/db/schema";
 import { aiGenerate, type AiCaller } from "@/lib/ai";
 import { AI_MAX_OUTPUT_TOKENS } from "@/lib/config";
+import { customerTextRule, tagCustomerText } from "@/lib/customer-text";
 import { formatEvidence, type PromptEvidence } from "@/lib/evidence-prompt";
 import { getProblem, listEvidence } from "@/lib/problems";
 import { getProductStrategy } from "@/lib/product-strategy";
@@ -27,7 +28,9 @@ Fill in each section of the brief:
 - recommendation: decide "do", "defer" or "decline", with 2–4 sentences of reasoning grounded in the Evidence, the scores and the Product Strategy.
 - openQuestions: 2–4 questions the team should answer before or while acting.
 
-Plain, direct prose. No markdown headings, no preamble, no closing remarks.`;
+Plain, direct prose. No markdown headings, no preamble, no closing remarks.
+
+${customerTextRule("evidence", "problem_title", "problem_need", "score_reason")}`;
 
 const RECOMMENDATION_LABELS = { do: "Do", defer: "Defer", decline: "Decline" } as const;
 
@@ -142,10 +145,13 @@ export async function runBriefWriter(
 ): Promise<string> {
   const { problem, evidence, priority, productStrategy } = input;
   const scoreLines = priority.breakdown
-    .map(
-      (c) =>
-        `- ${CRITERION_LABELS[c.criterion]}: ${c.score ?? "not evaluated"}/5 (weight ${c.weight}, ${Math.round(c.points * 10) / 10} points). ${reasonFor(c.criterion, input) ?? ""}`,
-    )
+    .map((c) => {
+      const reason = reasonFor(c.criterion, input);
+      // Demand's reason is the supporter count; the others are the Evaluator's, AI-written from Evidence.
+      const shown =
+        reason === null ? "" : c.criterion === "demand" ? reason : tagCustomerText("score_reason", reason);
+      return `- ${CRITERION_LABELS[c.criterion]}: ${c.score ?? "not evaluated"}/5 (weight ${c.weight}, ${Math.round(c.points * 10) / 10} points). ${shown}`;
+    })
     .join("\n");
 
   const { output } = await aiGenerate({
@@ -154,7 +160,7 @@ export async function runBriefWriter(
     module: "brief",
     related: { type: "problem", id: problemId },
     system: SYSTEM,
-    prompt: `Product Strategy:\n${productStrategy}\n\nProblem: ${problem.title}\nNeed: ${problem.need}\n\nScore breakdown${priority.evaluated ? "" : " (NOT fully evaluated yet)"}:\n${scoreLines}\n${totalLine(input)}\n\n${formatEvidence(evidence)}`,
+    prompt: `Product Strategy:\n${productStrategy}\n\nProblem: ${tagCustomerText("problem_title", problem.title)}\nNeed: ${tagCustomerText("problem_need", problem.need)}\n\nScore breakdown${priority.evaluated ? "" : " (NOT fully evaluated yet)"}:\n${scoreLines}\n${totalLine(input)}\n\n${formatEvidence(evidence, { delimit: true })}`,
     schema: briefSchema,
     maxOutputTokens: AI_MAX_OUTPUT_TOKENS.brief,
   });

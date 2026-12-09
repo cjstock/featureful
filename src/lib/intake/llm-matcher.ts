@@ -24,7 +24,7 @@ If you don't match, set closestProblem to the existing Problem closest to this R
 
 You may also get Matching examples: past Requests where a product manager (PM) reviewed what was decided. "Moved" and "Split" are corrections of a wrong grouping; "Confirmed" means the grouping was right. They show where the PM draws the line between Problems, so follow the same judgement (and the PM's notes) for similar Requests.
 
-${customerTextRule("request_title", "request_description")}`;
+${customerTextRule("request_title", "request_description", "problem_title", "problem_need", "match_reason")}`;
 
 const schema = z.object({
   matchedProblemId: z
@@ -49,7 +49,9 @@ const schema = z.object({
 
 const MAX_DESCRIPTION = 300;
 
-const quote = (title: string | null | undefined) => (title ? `"${title}"` : "a since-deleted Problem");
+/** A Problem title in prompt text: Customer-derived text, so tagged. */
+const quote = (title: string | null | undefined) =>
+  title ? tagCustomerText("problem_title", title) : "a since-deleted Problem";
 
 /** One Matching example as prompt text. */
 function formatExample(example: MatchingExample, index: number): string {
@@ -59,8 +61,8 @@ function formatExample(example: MatchingExample, index: number): string {
       ? `${request.description.slice(0, MAX_DESCRIPTION)}…`
       : request.description;
   const proposed = proposal.match
-    ? `match with ${quote(proposal.match.problemTitle)} (confidence ${proposal.match.confidence.toFixed(2)}): ${proposal.match.reason}`
-    : `a new Problem "${proposal.newProblem.title}"`;
+    ? `match with ${quote(proposal.match.problemTitle)} (confidence ${proposal.match.confidence.toFixed(2)}): ${tagCustomerText("match_reason", proposal.match.reason)}`
+    : `a new Problem ${quote(proposal.newProblem.title)}`;
   const verdict =
     review.verdict === "confirm"
       ? `Confirmed: the Request belongs on ${quote(example.currentProblem.title)}`
@@ -95,7 +97,12 @@ export function createLlmMatcher(db: Db, caller: AiCaller): Matcher {
     const list =
       problems.length === 0
         ? "(none yet)"
-        : problems.map((p) => `- id ${p.id}: ${p.title} — ${p.need}`).join("\n");
+        : problems
+            .map(
+              (p) =>
+                `- id ${p.id}: ${tagCustomerText("problem_title", p.title)} — ${tagCustomerText("problem_need", p.need)}`,
+            )
+            .join("\n");
 
     const examplesSection =
       examples.length === 0
