@@ -82,8 +82,9 @@ affected Problems.
 
 The Matcher learns from these reviews in its prompt (ADR 0002): it sees up to
 20 recent Matching examples, corrections first. (Boundary notes, short
-per-Problem statements distilled from reviews, were cut after an ablation
-showed no gain over the examples alone: ADR 0003.)
+per-Problem statements distilled from reviews, were cut: an ablation found
+no evidence of benefit on its cases, at +31% cost, because it hit its ceiling:
+ADR 0003.)
 
 ## AI calls
 
