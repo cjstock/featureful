@@ -6,7 +6,8 @@
 
 **Blocked by:** B2, B3, B5
 
-**Status:** done except the human's skim. Re-baselined 2026-12-08 22:57 ($0.4831; 49 of 51 cases pass; all 37 new cases agree with the flake screen). The 13 adversarial cases keep `source` "agent-drafted (v2.1)" until the human skims them. See [build-status.md](../../build-status.md).
+**Status:** done. Re-baselined 2026-12-08 22:57 ($0.4831; 49 of 51 cases pass). The human approved all 13 adversarial
+cases on 2026-12-09, and their `source` is "agent-drafted, human-approved 2026-12-09".
 
 - [ ] Add 37 hand cases to `evals/matcher/cases.ts`, for 50 in all:
 

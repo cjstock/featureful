@@ -287,3 +287,9 @@
 [2026-12-08T23:08:27-08:00] Merged PR #14 into main with a merge commit (v2 history kept); the v2 branch was left in place.
 [2026-12-09T06:48:08-08:00] Prompt: push the prompt log
   Response: Rebased the local prompt-log change onto main, pushed it as chore/prompt-log and opened a PR against main (main is protected, so it can't take a direct push).
+[2026-12-09T00:00:00-08:00] Prompt: how should I do the adversarial skim?
+  Response: Explained how to skim the 13 adversarial cases from .scratch/v2.1/b6-adversarial-skim.md and what flipping source costs. (PR #24, the prompt log, was squash-merged into main first; eval skipped, $0.)
+[2026-12-09T06:53:57-08:00] Prompt: fix the markdown so that each line is within a maximum of 120 characters and set this in my CLAUDE.md so it is a rule going forward
+  Response: Reflowed .scratch/v2.1/b6-adversarial-skim.md to 120 characters per line (the wide table became one section per case), wrapped CLAUDE.md itself, and added the rule to CLAUDE.md.
+[2026-12-09T07:01:05-08:00] Prompt: I approve all of the cases in the adversarial skim
+  Response: Recorded the approval: marked all 13 rows approved in the skim file and flipped the 13 new adversarial cases' source to "agent-drafted, human-approved 2026-12-09"; opened one PR against main with this and the Markdown rule (one paid eval, ~$0.48).
