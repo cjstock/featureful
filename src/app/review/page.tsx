@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FlaskConical } from "lucide-react";
 import { notFound } from "next/navigation";
 import { asc } from "drizzle-orm";
 import { getDb } from "@/db/client";
@@ -7,7 +8,9 @@ import { getCurrentPerson } from "@/lib/identity";
 import { isPm } from "@/lib/roles";
 import { getMatchReview } from "@/lib/match-review-app";
 import { loadInbox } from "@/lib/review-inbox-data";
+import { seededDemoData } from "@/lib/review-metrics";
 import { cn } from "@/lib/utils";
+import { TONE_STYLES } from "@/components/tone-styles";
 import { AiBudgetBanner } from "@/components/ai-budget-banner";
 import { EscalationInbox } from "@/components/escalation-inbox";
 import { InboxMetrics } from "@/components/inbox-metrics";
@@ -46,6 +49,8 @@ export default async function ReviewPage({
 
       <Views view={view} queueCount={review.countQueue()} />
 
+      {seededDemoData(db) && <SeededDemoNotice />}
+
       {view === "reviewed" ? (
         <ReviewedList items={review.listReviewed()} />
       ) : (
@@ -59,6 +64,20 @@ export default async function ReviewPage({
         </>
       )}
     </div>
+  );
+}
+
+/**
+ * Shown while the database holds seed AI calls (`npm run seed`): the Match reviews and Status
+ * changes here were made by a seeded PM on a simulated timeline, so the numbers aren't real PM work.
+ */
+function SeededDemoNotice() {
+  return (
+    <p role="note" className={cn("flex items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium", TONE_STYLES.info.badge)}>
+      <FlaskConical className="size-4 shrink-0" aria-hidden />
+      Seeded demo data: these Requests, Match reviews and Status changes come from <code>npm run seed</code>, by a seeded PM on a
+      simulated timeline. The metrics are computed for real, but from demo activity.
+    </p>
   );
 }
 

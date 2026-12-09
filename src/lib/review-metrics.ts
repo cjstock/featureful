@@ -334,3 +334,11 @@ export function decisionNoteShare(db: Db): Rate {
     .all();
   return rate(notes.filter((p) => p.note?.trim()).length, notes.length);
 }
+
+/**
+ * Whether the database holds seeded demo data: any AI call record from the seed (`npm run seed`).
+ * `/review` then says so, so seeded Match reviews and Status changes can't pass for real PM work.
+ */
+export function seededDemoData(db: Db): boolean {
+  return db.select({ id: aiCalls.id }).from(aiCalls).where(eq(aiCalls.source, "seed")).limit(1).get() !== undefined;
+}

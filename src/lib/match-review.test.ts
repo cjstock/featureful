@@ -201,6 +201,16 @@ describe("Match review: Confirm", () => {
     expect(item.review!.reviewedAt).toBeInstanceOf(Date);
   });
 
+  it("stamps the review with an injected now (the seed's simulated timeline)", async () => {
+    const { alex, sam, flavour, review, place } = setupReview();
+    const decision = await place(alex.id, flavour.id);
+    const now = new Date("2026-11-20T09:30:00Z");
+
+    review.review(decision.id, "confirm", {}, sam.id, now);
+
+    expect(review.listReviewed()[0].review!.reviewedAt).toEqual(now);
+  });
+
   it("stores a blank note as no note", async () => {
     const { alex, sam, flavour, review, place } = setupReview();
     const decision = await place(alex.id, flavour.id);

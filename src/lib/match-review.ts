@@ -215,12 +215,14 @@ export function createMatchReview({ db }: MatchReviewDeps) {
    * its submitter's Support, delete the source Problem if it has no Evidence left, and record
    * both Problems on the decision. Returns the affected Problem ids that still exist (for
    * Confirm, the Request's Problem), so the caller can re-evaluate them after the response.
+   * `now` stamps the review (the seed injects its simulated timeline).
    */
   function review(
     decisionId: number,
     verdict: Verdict,
     opts: ReviewOptions,
     reviewerId: number,
+    now = new Date(),
   ): number[] {
     return db.transaction((tx) => {
       const found = tx
@@ -238,7 +240,7 @@ export function createMatchReview({ db }: MatchReviewDeps) {
       const recorded = {
         verdict,
         reviewerId,
-        reviewedAt: new Date(),
+        reviewedAt: now,
         note,
         regressionCase: opts.regressionCase ?? verdict !== "confirm",
       };

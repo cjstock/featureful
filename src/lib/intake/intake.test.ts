@@ -317,7 +317,7 @@ describe("the Matcher's AI call on the Matching decision", () => {
       .values({ title: "Dial in grind size", need: "I need to know which grind setting produced a brew I liked." })
       .returning()
       .get();
-    const intakeFor = (personId: number | null, source: "app" | "seed" = "app") =>
+    const intakeFor = (personId: number | null, source: "app" | "seed" | "eval" = "app") =>
       createIntake({
         db,
         matcher: createLlmMatcher(
@@ -364,7 +364,7 @@ describe("the Matcher's AI call on the Matching decision", () => {
     });
   });
 
-  it("links only this person's own unused app Matcher call for this same Request; otherwise saves the decision unlinked", async () => {
+  it("links only this person's own unused app Matcher call, or the seed's, for this same Request; otherwise saves the decision unlinked", async () => {
     const { db, alex, priya, intakeFor } = setupLlm(() => null);
     const decide = (personId: number, aiCallId: number | null | undefined, draft = request) => {
       const intake = intakeFor(personId);
@@ -372,19 +372,28 @@ describe("the Matcher's AI call on the Matching decision", () => {
     };
     const alexCall = (await intakeFor(alex.id).propose(request)).aiCallId!;
     const seedCall = (await intakeFor(null, "seed").propose(request)).aiCallId!;
+    const evalCall = (await intakeFor(null, "eval").propose(request)).aiCallId!;
     const otherRequestCall = (await intakeFor(alex.id).propose({ title: "Dark mode", description: "Please." })).aiCallId!;
+    const seedOtherRequestCall = (await intakeFor(null, "seed").propose({ title: "Dark mode", description: "Please." })).aiCallId!;
 
     decide(priya.id, alexCall); // another person's call
-    decide(alex.id, seedCall); // a seed call (no person, not the app)
+    decide(alex.id, evalCall); // an eval call (no person, not the app or the seed)
     decide(alex.id, otherRequestCall); // made for a different Request
+    decide(alex.id, seedOtherRequestCall); // a seed call made for a different Request
     decide(alex.id, 999); // doesn't exist
     decide(alex.id, alexCall); // the real one: linked
     decide(alex.id, alexCall); // already linked to a Request
+    decide(alex.id, seedCall); // the seed's own call for this Request (the seed submits as Alex): linked
+    decide(priya.id, seedCall); // already linked to a Request
 
     const decisions = db.select().from(matchingDecisions).orderBy(matchingDecisions.id).all();
-    expect(decisions.map((d) => d.aiCallId)).toEqual([null, null, null, null, alexCall, null]);
-    expect(decisions.map((d) => d.promptVersion !== null)).toEqual([false, false, false, false, true, false]);
-    expect(db.select().from(requests).all()).toHaveLength(6);
+    expect(decisions.map((d) => d.aiCallId)).toEqual([null, null, null, null, null, alexCall, null, seedCall, null]);
+    expect(decisions.map((d) => d.promptVersion !== null)).toEqual([false, false, false, false, false, true, false, true, false]);
+    expect(db.select().from(aiCalls).where(eq(aiCalls.id, seedCall)).get()).toMatchObject({
+      relatedType: "request",
+      relatedId: decisions[7].requestId,
+    });
+    expect(db.select().from(requests).all()).toHaveLength(9);
   });
 
   it("records no AI call for a Matcher that isn't the AI (a fake), and still saves the decision", async () => {
