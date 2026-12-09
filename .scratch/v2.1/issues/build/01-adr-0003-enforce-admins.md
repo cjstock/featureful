@@ -6,7 +6,7 @@
 
 **Blocked by:** Wave 0 (planning PR)
 
-**Status:** open
+**Status:** done ([#16](https://github.com/cjstock/featureful/pull/16); `enforce_admins` on for `main` 2026-12-08 21:29)
 
 - [ ] `docs/adr/0003-boundary-notes-on-ablation-evidence.md`: replace "Decided by rule overnight (2026-11-18); the human may overturn." with "Accepted by the human (2026-12-09)." Delete every other "may overturn" line.
 - [ ] Reword the decision as "no evidence of benefit on these cases, at +31% cost; the ablation hit its ceiling". Arm (a), with no help at all, already scored 8/8 and 7/8, so the cases couldn't show a gain. Cost per Request: (c) $0.01086 vs (b) $0.00830. Don't claim "notes don't help". Retitle to match.

@@ -6,7 +6,7 @@
 
 **Blocked by:** B3, B4 (both merged, so the demo reflects the shipped Matcher prompt)
 
-**Status:** open
+**Status:** blocked: B3, B4 and a valid API key
 
 - [ ] `jj git fetch`, then work from `v2@origin` in the main working copy's environment (with `.env`, never staged).
 - [ ] Check the spend total: the seed estimate (~$0.40, at most $1 by the seed cap) must fit under $3.
