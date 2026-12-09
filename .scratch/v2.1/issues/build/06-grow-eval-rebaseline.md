@@ -6,7 +6,7 @@
 
 **Blocked by:** B2, B3, B5
 
-**Status:** open
+**Status:** needs-human. The offline part is on branch `build/06-grow-eval` (50 hand cases, `failure` kind, 120-call cap, skim table). Its pre-run worst-case estimate ($1.08) is over the $1 per-run cap, so the eval won't start until the cap is decided. Live steps also wait on the key, B2, B3 and B5.
 
 - [ ] Add 37 hand cases to `evals/matcher/cases.ts`, for 50 in all:
 
