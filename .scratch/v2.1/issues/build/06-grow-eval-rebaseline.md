@@ -6,7 +6,7 @@
 
 **Blocked by:** B2, B3, B5
 
-**Status:** in progress. The offline part is on branch `build/06-grow-eval` (no PR); the cap is $1.50 by the human (21:44). Next: rebase, then after B5 run `eval:pull`, the flake screen and the re-baseline, open the PR, and park it for the skim.
+**Status:** done except the human's skim. Re-baselined 2026-12-08 22:57 ($0.4831; 49 of 51 cases pass; all 37 new cases agree with the flake screen). The 13 adversarial cases keep `source` "agent-drafted (v2.1)" until the human skims them. See [build-status.md](../../build-status.md).
 
 - [ ] Add 37 hand cases to `evals/matcher/cases.ts`, for 50 in all:
 

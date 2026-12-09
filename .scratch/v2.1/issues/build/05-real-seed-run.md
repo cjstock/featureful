@@ -6,7 +6,7 @@
 
 **Blocked by:** B3, B4 (both merged, so the demo reflects the shipped Matcher prompt)
 
-**Status:** open: run once on the desktop after #19 (B3) is resolved
+**Status:** done (2026-12-08 22:41, one run, $0.2826). The metrics are in [build-status.md](../../build-status.md). "Regression cases" shows 0 of 0: the one Move was reviewed outside the 30-day window.
 
 - [ ] `jj git fetch`, then work from `v2@origin` in the main working copy's environment (with `.env`, never staged).
 - [ ] Check the spend total: the seed estimate (~$0.40, at most $1 by the seed cap) must fit under $3.
