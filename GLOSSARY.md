@@ -56,6 +56,10 @@ _Avoid_: Approved, skipped
 A reviewed Matching decision kept as a test the Matcher must keep passing.
 _Avoid_: Test case, golden
 
+**Failure case**:
+A Request that isn't a clean need (near-empty, a bug report or praise, written in another language, or a need buried in rambling), kept as a test that the Matcher still reaches the right answer.
+_Avoid_: Edge case, error case
+
 **Matching example**:
 A reviewed Matching decision that the Matcher learns from when judging new Requests: every correction, and a Confirm only when the decision was escalated as ambiguous.
 _Avoid_: Training data, few-shot, feedback
@@ -67,6 +71,14 @@ _Avoid_: Accuracy, precision
 **Escalation rate**:
 The share of Matching decisions that are escalated for Match review.
 _Avoid_: Error rate
+
+**Wrong merge**:
+A Matcher error: a Request matched to a Problem whose need is different, which inflates that Problem's Demand and hides a need.
+_Avoid_: False positive, bad match, split
+
+**Missed match**:
+A Matcher error: a new Problem created for a need that already had one, leaving a duplicate for a PM to Move.
+_Avoid_: False negative, split, duplicate
 
 ### Evaluation
 
@@ -117,6 +129,10 @@ _Avoid_: Update, announcement, changelog
 **AI call**:
 One attempt by an AI module (the Matcher, the Evaluator, or a writer) with what it was shown, what it returned, what it cost, and its outcome; refused attempts (over budget, or the module switched off) are AI calls too.
 _Avoid_: Log, trace, run, request
+
+**Customer-derived text**:
+Text an AI module wrote from what Customers wrote, such as a Problem's title and need. It is treated as untrusted like the Customer's own words, because an instruction hidden in a Request can survive into it.
+_Avoid_: AI text, generated text, safe text
 
 ### People
 

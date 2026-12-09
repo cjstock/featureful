@@ -221,3 +221,22 @@
 [2026-11-19T12:22:29-08:00] Prompt: open the v2 to main PR, then push
   Response: (orchestration) Opening the v2 -> main PR (human-requested), then pushing the pending prompts.txt log commit to v2.
 [2026-11-19T12:23:12-08:00] (orchestration) Opened v2 -> main PR #14 (not merged); pushing this log commit to v2.
+[2026-12-08T20:40:18-08:00] Prompt: /wayfinder the next recommended steps to close the gaps scored on the rubric of the v2 version of featureful (inputs in ../metacto-interview-prep/).
+  Response: Grilled the destination (2 rounds). Charted .scratch/v2.1/map.md: v2.1 spec + build tickets landing on v2 before PR #14 merges, interview 2026-12-09 15:30, code freeze 12:00, <= $3 app AI, no human code review (charter unchanged, gap explained verbally), ADR 0003 accepted, enforce_admins on. Created tickets 01 (research, gate-noise facts), 02 (de-noise gate), 03 (demo metrics seed), 04 (eval growth to >=50), 05 (assemble spec). Fired a research subagent on 01 (branch research/gate-noise-facts, no PR).
+[2026-12-08T20:42:31-08:00] Prompt: /wayfinder @.scratch/v2.1/map.md (work through the map)
+  Response: Research for ticket 01 never landed (no research/gate-noise-facts branch), so claimed and re-fired it in the background; claimed ticket 03 (demo metrics seed, grilling) to work with the human.
+[2026-12-08T20:47:45-08:00] Prompt: /wayfinder .scratch/v2.1/map.md (then "yes to all" on the grilling round)
+  Response: Took ticket 02 (de-noise the eval gate; 03 was claimed by another session). Decided: replay gates on Wrong merges (precision -0.05) and Missed matches >= +3 Problems, not F1; no temperature/averaging; no new baseline; Red build ticket; CLAUDE.md "never re-run a red eval to green" rule at build time. Wrote docs/adr/0004-eval-replay-gates-on-wrong-merges.md, added Wrong merge / Missed match to GLOSSARY.md, resolved ticket 02, updated map and ticket 04's gate-impact question.
+[2026-12-08T20:47:47-08:00] Prompt: yes to all (ticket 03 grilling, 2 rounds)
+  Response: Resolved ticket 03 (demo metrics seed): PM activity phase in npm run seed, live Matcher, answer-key verdicts, simulated timeline, Seeded demo data notice, PM agreement stays too few. Map pointer added; ticket 04 regression source noted.
+[2026-12-08T20:48:15-08:00] Prompt: /wayfinder .scratch/v2.1/map.md
+  Response: Claimed ticket 04 (eval-set growth plan to >=50 cases, grilling) from the frontier.
+  (cont.) Resolved ticket 04 after 1 grilling round (yes to all): >=50 hand fixed cases (10/15/15/10 incl. new failure kind), replay unchanged, flake screen, human skims 13 adversarial cases, seeded Regression cases labelled, re-baseline in the case-growth PR. Added Failure case to GLOSSARY.md; updated map (pointer, fog) and ticket 05 inputs.
+[2026-12-08T20:58:23-08:00] Prompt: /wayfinder .scratch/v2.1/map.md
+  Response: Claimed ticket 05 (assemble v2.1 spec and build tickets, grilling) from the frontier.
+  (cont.) Resolved ticket 05 after 2 grilling rounds (yes to all, plus Q11 eval call cap 60->120): wrote .scratch/v2.1/spec.md, build tickets B1-B8 in .scratch/v2.1/issues/build/, build-runbook.md; added Customer-derived text to GLOSSARY.md; map pointer added, fog cleared. Map complete.
+[2026-12-08T21:13:08-08:00] Prompt: /mattpocock-skills:to-spec
+  Response: Started turning the v2.1 work into a spec: proposed test seams for confirmation before rewriting .scratch/v2.1/spec.md in the to-spec template.
+  (cont.) Seams confirmed (gate fn, AI call record, new seedDemo, cases/meter tests). Rewrote .scratch/v2.1/spec.md in the to-spec template (49 user stories, no file paths), Status: ready-for-agent; aligned B3/B4 test lines to the seams.
+[2026-12-08T21:17:46-08:00] Prompt: yes (open the planning PR)
+  Response: Described the v2.1 planning change, pushed bookmark chore/v2.1-planning, opened the Wave 0 PR against v2.
