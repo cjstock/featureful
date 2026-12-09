@@ -293,3 +293,8 @@
   Response: Reflowed .scratch/v2.1/b6-adversarial-skim.md to 120 characters per line (the wide table became one section per case), wrapped CLAUDE.md itself, and added the rule to CLAUDE.md.
 [2026-12-09T07:01:05-08:00] Prompt: I approve all of the cases in the adversarial skim
   Response: Recorded the approval: marked all 13 rows approved in the skim file and flipped the 13 new adversarial cases' source to "agent-drafted, human-approved 2026-12-09"; opened one PR against main with this and the Markdown rule (one paid eval, ~$0.48).
+[2026-12-09T07:06:18-08:00] (cont.) PR #25 green (eval PASS, Cost: $0.4832 for 79 AI calls). Not merged: the merge into main was blocked by the permission system, so it is left for the human.
+[2026-12-09T07:09:15-08:00] Prompt: merge it
+  Response: Merging PR #25 into main on the human's instruction (checks and eval green).
+[2026-12-09T07:09:59-08:00] Prompt: reflow the rest of the markdown files
+  Response: Reflowed every tracked Markdown file to 120 characters per line with a script (prose and list items wrapped; code blocks untouched), restructured over-wide tables by hand, and opened a docs-only PR.

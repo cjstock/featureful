@@ -1,6 +1,8 @@
 # 06: PM score override
 
-**What to build:** A PM can override a Problem's Priority score with a required note, and clear the override later. Internal stakeholders see the override, its note, and the computed score side by side, and the override is used for sorting.
+**What to build:** A PM can override a Problem's Priority score with a required note, and clear the override later.
+Internal stakeholders see the override, its note, and the computed score side by side, and the override is used for
+sorting.
 
 **Blocked by:** 05
 

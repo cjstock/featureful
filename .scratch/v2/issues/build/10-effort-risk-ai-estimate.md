@@ -1,6 +1,7 @@
 # 10: Label Effort and Risk as AI estimates
 
-**What to build:** An "AI estimate" tag beside the Effort and Risk scores in the Problem page breakdown and the score chip details. Its tooltip reads: "Judged by AI without seeing the codebase; an engineer should confirm."
+**What to build:** An "AI estimate" tag beside the Effort and Risk scores in the Problem page breakdown and the score
+chip details. Its tooltip reads: "Judged by AI without seeing the codebase; an engineer should confirm."
 
 **Lane:** 🟢 Green
 
