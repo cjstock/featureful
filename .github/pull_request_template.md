@@ -35,7 +35,8 @@
 
 ## Eval result vs baseline
 
-<!-- When AI files change: paste the `npm run eval` summary and the diff against the baseline, plus the cost line. Otherwise: N/A (no AI files changed). -->
+<!-- When AI files change: paste the `npm run eval` summary and the diff against the baseline, plus the cost line.
+Otherwise: N/A (no AI files changed). -->
 
 ## What this can't tell you
 

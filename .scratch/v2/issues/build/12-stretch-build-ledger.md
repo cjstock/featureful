@@ -1,6 +1,8 @@
 # 12: (Stretch) Build ledger
 
-**What to build:** `docs/build-ledger.md` has one row per build ticket. It's built from timestamps and recorded usage, not self-reports. Cut first if time is short; it can be written afterwards. Detail: [delegation charter ticket](../08-delegation-charter.md).
+**What to build:** `docs/build-ledger.md` has one row per build ticket. It's built from timestamps and recorded usage,
+not self-reports. Cut first if time is short; it can be written afterwards. Detail: [delegation charter
+ticket](../08-delegation-charter.md).
 
 **Lane:** 🟢 Green (docs)
 

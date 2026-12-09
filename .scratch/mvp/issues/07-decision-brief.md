@@ -1,6 +1,8 @@
 # 07: Decision brief
 
-**What to build:** A PM generates a Decision brief for a Problem. It covers the problem statement, a summary of the Evidence with 2–3 representative quotes, the score breakdown, a do/defer/decline recommendation with reasoning, and open questions. The brief is saved on the Problem, shown to Internal stakeholders, and can be regenerated.
+**What to build:** A PM generates a Decision brief for a Problem. It covers the problem statement, a summary of the
+Evidence with 2–3 representative quotes, the score breakdown, a do/defer/decline recommendation with reasoning, and open
+questions. The brief is saved on the Problem, shown to Internal stakeholders, and can be regenerated.
 
 **Blocked by:** 05
 
