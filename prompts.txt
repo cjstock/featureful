@@ -281,3 +281,9 @@
 [2026-12-08T22:54:18-08:00] Prompt: I added $10 credit. finish the rest without me
   Response: (orchestration, desktop) Read as approval of option A and of passing the $3 cap (~$4.12 projected). Running the single re-baseline on build/06-grow-eval, then the B6 PR (one CI eval), merge into v2 once, and #14's eval. Not doing: the adversarial skim/source flip, B8 minutes, merging #14 (human-only).
 [2026-12-08T22:57:32-08:00] (orchestration, desktop) B6 re-baseline done: $0.4831, 79 calls, precision 1.000, +1 Problem, 49/51 cases (fails: boundary-scale-recipe-cup, regression-decision-6; neither must); all 37 new cases agree with the flake screen. Total $3.2276. Opening B6's PR (cases + baseline + status in one merge).
+[2026-12-08T23:06:40-08:00] (orchestration, desktop) PR #23 (B6) CI eval PASS ($0.4803), squash-merged into v2 (815074d8). #14's eval on that head PASS ($0.4832); #14 is green and mergeable, left for the human. Final spend $4.1911. Outcomes posted as comments on #23 and #14. This log line is local only (not pushed: a merge into v2 would re-run #14's eval). Open for the human: adversarial skim, B8 minutes, merge #14 before 12:00.
+[2026-12-08T23:08:17-08:00] Prompt: merge it
+  Response: Merging PR #14 (v2 -> main) on the human's instruction, after confirming checks and eval are green.
+[2026-12-08T23:08:27-08:00] Merged PR #14 into main with a merge commit (v2 history kept); the v2 branch was left in place.
+[2026-12-09T06:48:08-08:00] Prompt: push the prompt log
+  Response: Rebased the local prompt-log change onto main, pushed it as chore/prompt-log and opened a PR against main (main is protected, so it can't take a direct push).
