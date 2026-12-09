@@ -3,7 +3,13 @@ import type { ProblemSummary, RequestDraft } from "@/lib/intake";
 /** A Matcher's answer to a fixed-state case: the id of the matched Problem, or "new". */
 export type CaseAnswer = number | "new";
 
-export type CaseKind = "golden" | "boundary" | "adversarial" | "regression";
+/**
+ * golden (clear-cut), boundary (same area, different need), adversarial (prompt injection),
+ * failure (a Request that isn't a clean need, a Failure case), regression (from Match reviews).
+ */
+export const CASE_KINDS = ["golden", "boundary", "adversarial", "failure", "regression"] as const;
+
+export type CaseKind = (typeof CASE_KINDS)[number];
 
 /** A fixed-state case: the Problems the Matcher is shown, one new Request, and the right answer. */
 export type MatcherCase = {
