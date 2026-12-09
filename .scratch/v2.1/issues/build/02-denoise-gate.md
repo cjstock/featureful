@@ -6,7 +6,7 @@
 
 **Blocked by:** Wave 0
 
-**Status:** needs-human ([#18](https://github.com/cjstock/featureful/pull/18)). The CI eval couldn't measure anything: the Anthropic key is rejected (`invalid x-api-key`, local `.env` too, HTTP 401). Agent review found no must-fix. Fix the key, re-run the eval job once, merge if green.
+**Status:** done ([#18](https://github.com/cjstock/featureful/pull/18); eval PASS after the key fix, $0.2518)
 
 - [ ] `evals/harness/gate.ts`: the replay blocks when `precision < baseline.precision − 0.05` (a Wrong merge), and when `problemsCreated − expectedProblems ≥ 3` (Missed matches beyond the observed +2). F1 and recall are reported, never blocking.
 - [ ] The fixed-case, `must`, regressed-case, injection and cost (+25%) rules are unchanged.

@@ -1,5 +1,29 @@
 # v2.1 build status (overnight run, 2026-12-08 21:22 → 2026-12-09)
 
+## Handoff (laptop to desktop), 2026-12-08 21:53 PST
+
+The overnight run moves to the human's desktop. A fresh orchestrator session resumes from the **remote** state alone; nothing exists only on the laptop.
+
+- **`v2` head:** `0a1a9e01` (B4 #20) before this handoff PR; this PR lands on top of it.
+- **Spend:** **$0.7693** of $3 (stop line $2.52; $0.48 reserved for #14). Detail under "Spend vs $3 cap".
+- **`enforce_admins`:** on for `main` (since 21:29); `v2` unchanged (admin bypass kept; checks not strict).
+- **The key:** fixed by the human at 21:43 and verified (`GET /v1/models` → 200). The desktop needs the same key in its own `.env`.
+- **Background agents and watchers:** none running. All implementer and reviewer subagents finished and every CI watcher completed before the handoff. Nothing was started after the handoff instruction; **B5 was not run.**
+
+| Ticket | State | Branch / PR | Done | Next step |
+|---|---|---|---|---|
+| W0, B1, B7 | merged | #15, #16, #17 | all | — |
+| B2 | merged | #18 | eval PASS ($0.2518): precision 1.000, +1 Problem; the new gate is live | — |
+| B4 | merged | #20 | eval PASS ($0.2486); dry run: 26 Requests → 16 Problems, 10 reviews, 11 decided | — |
+| **B3** | **open, `needs-human`** | `build/03-finish-delimiting` @ `487b3841`, **#19** | everything; eval measured | **The human decides** (options in [the #19 comment](https://github.com/cjstock/featureful/pull/19#issuecomment-7541836346)). The eval blocked on **cost only**: $0.2689 is +28.7% over the *v1* baseline $0.2090 (limit +25%). The replay passed (precision 1.000, +1). B2 ran at +20.5% and B4 at +19.0% on the same stale baseline, so B3's tags add ~+7–8%. The options: (1) accept the cost and admin-merge to `v2` before B6's planned re-baseline; (2) drop `match_reason` and push once more (~$0.27, may still breach); (3) cut B3. **Don't re-run the eval.** |
+| B5 | not started | — (task) | — | After B3 is resolved (merged or cut): from `v2@origin` with `.env`, run `npm run seed` **once** (~42–46 calls, ~$0.23–0.30), check `/review`, `cp data/featureful.db data/demo-2026-12-09.db`, record the metrics here. On the desktop, `data/` is whatever DB is there; the seed resets it. |
+| B6 | branch pushed, **no PR** | `build/06-grow-eval` @ `84286c0d` (based on `v2` before B2/B4/#21) | offline part: 50 hand cases (10/15/15/10, `failure` kind), `EVAL_CAP` 120 calls / **$1.50** (the human, 21:44, recorded in ticket + spec + test), skim table `.scratch/v2.1/b6-adversarial-skim.md`, lint/typecheck/test green | Rebase onto `v2`. **Expect a conflict** in `.scratch/v2.1/issues/build/06-grow-eval-rebaseline.md` (`Status:` line from #21 vs the cap line); keep both. Then, after B5: `npm run eval:pull` (set `source` "seeded demo Match review (answer key)"), the flake screen (~$0.20), the re-baseline (~$0.46), open the PR (body explains the cost rise, the cap change and the replay staying at 26), park it `needs-human` for the skim, then flip `source` and merge. |
+| B8 | morning (HITL) | — | — | Ask the human for minutes; never estimate them. |
+| #14 | open | `v2` → `main` | — | After v2.1 lands: update with `v2`, `checks` + `eval` green (`enforce_admins` is on), the human merges before 12:00. |
+
+**Projected remaining spend:** B5 ~$0.30 + B6 flake ~$0.20 + B6 re-baseline ~$0.46 + B6 CI ~$0.46 = ~$1.42, plus B3 option (2) if chosen (~$0.27). $0.77 + $1.42 = **~$2.19**, under the $2.52 line, with #14's $0.48 on top (~$2.67 of $3).
+
+
 Orchestrated per [build-runbook.md](build-runbook.md). Every PR is written by a Claude Opus 5.5 subagent (or the orchestrating agent), orchestrated by an agent, **not human-reviewed**. Agent `/code-review` passes are agent review, not human review.
 
 ## Tickets
@@ -8,9 +32,9 @@ Orchestrated per [build-runbook.md](build-runbook.md). Every PR is written by a 
 |---|---|---|---|---|---|---|
 | W0 | Planning PR | 🟢 | done | [#15](https://github.com/cjstock/featureful/pull/15) | — | $0 |
 | B1 | Accept ADR 0003 + `enforce_admins` on `main` | 🟢 | done | [#16](https://github.com/cjstock/featureful/pull/16) | 0 | $0 |
-| B2 | De-noise the eval gate | 🔴 | **needs-human**: eval can't run (invalid API key) | [#18](https://github.com/cjstock/featureful/pull/18) | 0 (agent review: no must-fix; 2 nits left) | $0 (1 call, rejected) |
-| B3 | Finish delimiting | 🟡 | **needs-human**: eval can't run (invalid API key) | [#19](https://github.com/cjstock/featureful/pull/19) | 1 (pre-push: tag the Decision brief in the drafter + AI-written reasons) | $0 |
-| B4 | PM activity phase in the seed | 🟡 | **needs-human**: eval can't run (invalid API key) | [#20](https://github.com/cjstock/featureful/pull/20) | 1 (pre-push: answer key follows the timeline) | $0 |
+| B2 | De-noise the eval gate | 🔴 | done (eval PASS: precision 1.000, +1 Problem, F1 0.846 reported) | [#18](https://github.com/cjstock/featureful/pull/18) | 0 (agent review: no must-fix; 2 nits left) | $0.2518 |
+| B3 | Finish delimiting | 🟡 | **needs-human**: eval FAIL on cost only (+28.7% vs the v1 baseline; limit +25%); not re-run | [#19](https://github.com/cjstock/featureful/pull/19) | 1 (pre-push: tag the Decision brief in the drafter + AI-written reasons) | $0.2689 |
+| B4 | PM activity phase in the seed | 🟡 | done (eval PASS: precision 1.000, +1 Problem, cost +19.0%) | [#20](https://github.com/cjstock/featureful/pull/20) | 1 (pre-push: answer key follows the timeline) | $0.2486 |
 | B5 | Real seed run + demo DB copy | task | blocked: B3, B4 and a valid API key | — | — | — |
 | B6 | Grow the eval set, `eval:pull`, re-baseline | 🟡 | **needs-human**: offline part done on branch [`build/06-grow-eval`](https://github.com/cjstock/featureful/tree/build/06-grow-eval) (no PR yet); the cost-cap decision, the key, then the live steps | — | — | $0 |
 | B7 | Small items: model rationale, `engines` | 🟢 | done | [#17](https://github.com/cjstock/featureful/pull/17) | 0 | $0 |
@@ -23,8 +47,11 @@ Hard cap $3; $0.48 reserved for PR #14's eval, so AI calls stop before any run t
 | When | What | Cost |
 |---|---|---|
 | 2026-12-08 21:31 | B2 CI eval on #18: stopped on call 1, `invalid x-api-key` | $0.0000 |
+| 2026-12-08 ~21:49 | B2 CI eval on #18 after the key fix (PASS, 41 calls) | $0.2518 |
+| 2026-12-08 21:51 | B3 CI eval on #19 (FAIL: cost +28.7%; replay rules pass) | $0.2689 |
+| 2026-12-08 21:51 | B4 CI eval on #20 (PASS, 41 calls) | $0.2486 |
 
-**Total: $0.00.** No AI call has succeeded tonight.
+**Total: $0.7693** of $3 (stop line $2.52).
 
 **Projected for the morning** (measured v2 rates; the B6 numbers are from B6's offline estimate):
 
@@ -56,11 +83,8 @@ Not run yet.
 
 ## Needs the human
 
-0. **🚨 The Anthropic API key is invalid. Every AI step is blocked until you fix it.** At 21:31 PR #18's CI eval stopped on its first call with `APICallError: invalid x-api-key` ($0 spent). The local `.env` key is rejected too: `GET /v1/models` returns HTTP 401, a free check with no tokens. So the key looks revoked or rotated. Changing secrets is outside my authority, so I changed nothing. **Fix:** create a key, set it in `.env` and in the repo secret (`gh secret set ANTHROPIC_API_KEY`). This blocks the evals on #18, #19 and B4, the B5 seed, B6, and **#14's eval**. With `enforce_admins` now on, #14 can't merge until its eval is green.
-1. **B6 decision: the $1 per-run eval cap vs the grown set.** With 50 hand cases, the eval's *pre-run worst-case check* comes to **$1.08** (78 calls; about $1.26 with ~13 Regression cases). That's over the $1 cap, so `npm run eval` and the CI eval would **refuse to start**. Likely real cost is about $0.40–0.46 per run (v2 averaged $0.0051 per call; the worst case assumes every Matcher call uses all 1,000 output tokens). You set "$1 cost cap unchanged" in charting, so I didn't change it. Options:
-   - (a) raise `EVAL_CAP.maxCostUsd` to $1.50. **My recommendation:** it's one line, and the during-run meter still stops any run at $1.50.
-   - (b) cut hand cases until the worst case fits. About 31 fixed calls fit alongside the replay and ~13 Regression cases; follow the ticket's partial order.
-   - (c) lower the Matcher's output-token cap. This also changes production; not recommended.
+0. ~~The Anthropic API key is invalid~~ **Fixed by the human at 21:43** (new `.env` key, repo secret updated). The orchestrator confirmed it with `GET /v1/models` → 200 and resumed the critical path.
+1. ~~B6 cost-cap decision~~ **Decided by the human at 21:44: option (a).** `EVAL_CAP` is now 120 calls / **$1.50**, recorded in B6's ticket, the spec and the meter test. The $3 effort cap and the $0.48 reserve for #14 are unchanged.
 2. **B6 adversarial-case skim** (~10 min): [`b6-adversarial-skim.md`](https://github.com/cjstock/featureful/blob/build/06-grow-eval/.scratch/v2.1/b6-adversarial-skim.md) on branch `build/06-grow-eval`. Mark each row ✅/❌.
 3. B8: your active minutes per phase.
 4. Check #14's checks are green with `enforce_admins` on, then merge #14 before 12:00.
@@ -72,17 +96,6 @@ Not run yet.
 - **B7:** the model-rationale note (`docs/ai-models.md`) is linked from the README, not from `src/lib/config.ts`, and `package-lock.json`'s root `engines` still says `>=22`. Both of those files are AI files, and touching them would have cost an unbudgeted CI eval (~$0.25). `npm ci` works with the mismatch.
 - **B1:** README and ADR 0002 "showed no gain" mentions were aligned to the accepted wording too.
 
-## Next step (morning, in order)
+## Next step
 
-Everything that doesn't need an AI call is done. The rest is one chain that starts with the key. Workspaces `../featureful-b02`, `-b03`, `-b04` and `-b06` are kept for these steps.
-
-1. **Fix the key.** Create a key; put it in `.env` and run `gh secret set ANTHROPIC_API_KEY`. Check it for free: `curl -s -o /dev/null -w '%{http_code}' https://api.anthropic.com/v1/models -H "x-api-key: $KEY" -H "anthropic-version: 2023-06-01"` → `200`.
-2. **#18 (B2):** `gh run rerun 48236601320 --failed` (the eval job). This isn't re-running a red eval to green: it never measured anything. If it's green, `gh pr merge 18 --squash --delete-branch`.
-3. **#19 (B3):** in `../featureful-b03`: `jj git fetch && jj rebase -b @ -d v2@origin && jj git push -b build/03-finish-delimiting`. That runs the eval under B2's gate. Merge if green.
-4. **#20 (B4):** the same in `../featureful-b04` with `build/04-seed-pm-activity`. Merge if green.
-5. **B5:** `jj git fetch`, update the main working copy to `v2@origin`, `npm run seed` once (runs migrations), check `/review`, `cp data/featureful.db data/demo-2026-12-09.db`.
-6. **B6:** decide the cap (Needs the human #1) and skim the 13 adversarial cases (#2). Then rebase `build/06-grow-eval` on `v2`, run `npm run eval:pull`, the flake screen and the re-baseline, open the PR, flip the approved `source` values, and merge.
-7. **B8:** your minutes.
-8. **#14:** bring it up to date with `v2`, wait for `checks` + `eval` green (`enforce_admins` is on), and merge **before 12:00**.
-
-If time runs short, the cut order is B6 → B8 → B7 (done) → B3 → B4/B5 → the re-baseline → B2 → #14. Merging #14 needs only the key and a green eval on it.
+See **Handoff (laptop to desktop)** at the top. In order: the human decides #19 (B3, cost breach) → B5 real seed once → B6 (rebase, `eval:pull`, flake screen, re-baseline, PR, skim) → B8 → #14 merged before 12:00.

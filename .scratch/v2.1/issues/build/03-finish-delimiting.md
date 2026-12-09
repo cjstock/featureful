@@ -6,7 +6,7 @@
 
 **Blocked by:** Wave 0
 
-**Status:** needs-human ([#19](https://github.com/cjstock/featureful/pull/19)). Blocked on the invalid API key like #18. Agent review fix pass 1 also tags the stored Decision brief, Evaluator score reasons and Match reasons. Rebase after #18 merges so the eval runs under B2's gate.
+**Status:** needs-human ([#19](https://github.com/cjstock/featureful/pull/19)). The eval blocked on cost only: $0.2689 is +28.7% over the v1 baseline $0.2090 (limit +25%). The replay passed. Not re-run. The options are in the PR comment.
 
 - [ ] `src/lib/customer-text.ts`: add `problem_title` and `problem_need` to `CUSTOMER_TEXT_TAGS`. Reword `customerTextRule` from "written by Customers" to "written by Customers, or by AI from Customer text". Escaping (`<`, `＜`, `﹤`) is unchanged.
 - [ ] Matcher (`src/lib/intake/llm-matcher.ts`, Problem list around line 98): wrap each Problem's title and need, and add both tags to the rule.

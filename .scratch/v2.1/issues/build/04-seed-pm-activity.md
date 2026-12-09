@@ -6,7 +6,7 @@
 
 **Blocked by:** Wave 0
 
-**Status:** needs-human ([#20](https://github.com/cjstock/featureful/pull/20)). Blocked on the invalid API key. It touches AI files, so it needs one CI eval (not in the original spend plan).
+**Status:** done ([#20](https://github.com/cjstock/featureful/pull/20); eval PASS, $0.2486)
 
 - [ ] Re-spread the back-dating: ~12 of the 27 Requests fall in the last 7 days, and the rest go back to 58 days.
 - [ ] After intake, Sam (PM) reviews every Escalated decision, no Auto-accepted ones, through the real Match review action with an injected `now`. The verdict comes from the `group` answer key:
