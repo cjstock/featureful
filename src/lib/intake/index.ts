@@ -196,10 +196,17 @@ export function createIntake({ db, matcher, onEvidenceAdded, onMatcherFailure = 
   }
 
   /**
-   * This person's own app Matcher AI call about this same Request, not yet linked to a Request
-   * (any outcome). Undefined for anything else, e.g. an id the client made up or reused.
+   * This person's own app Matcher AI call about this same Request (or, with `owner` "seed", the
+   * seed's own, which has no person), not yet linked to a Request (any outcome). Undefined for
+   * anything else, e.g. an id the client made up or reused.
    */
-  function ownUnusedMatcherCall(tx: DbOrTx, aiCallId: number | null | undefined, personId: number, request: RequestDraft) {
+  function ownUnusedMatcherCall(
+    tx: DbOrTx,
+    aiCallId: number | null | undefined,
+    personId: number,
+    request: RequestDraft,
+    owner: "app" | "seed" = "app",
+  ) {
     if (!aiCallId) return undefined;
     const call = tx
       .select({
@@ -214,10 +221,10 @@ export function createIntake({ db, matcher, onEvidenceAdded, onMatcherFailure = 
       .where(
         and(
           eq(aiCalls.id, aiCallId),
-          eq(aiCalls.source, "app"),
+          eq(aiCalls.source, owner),
           eq(aiCalls.module, "matcher"),
           isNull(aiCalls.relatedId),
-          eq(aiCalls.personId, personId),
+          owner === "app" ? eq(aiCalls.personId, personId) : isNull(aiCalls.personId),
         ),
       )
       .get();
@@ -300,11 +307,15 @@ export function createIntake({ db, matcher, onEvidenceAdded, onMatcherFailure = 
   /**
    * Record a Request whose proposal the caller got from `propose` itself (the seed, the eval,
    * tests): the proposal is taken as given. Its AI call is linked only if it is this person's own
-   * unused app Matcher call about this Request that returned ok.
+   * unused app Matcher call about this Request, or the seed's own (the seed submits as seeded
+   * people, so its calls have none), that returned ok. Linked, the seed's Matcher cost counts in
+   * Cost per Request and its reviewed decisions can be pulled as Regression cases.
    */
   function confirm(request: RequestDraft, proposal: Proposal, decision: Decision, personId: number): Confirmation {
     return save(request, decision, personId, (tx) => {
-      const call = ownUnusedMatcherCall(tx, proposal.aiCallId, personId, request);
+      const call =
+        ownUnusedMatcherCall(tx, proposal.aiCallId, personId, request) ??
+        ownUnusedMatcherCall(tx, proposal.aiCallId, personId, request, "seed");
       return { proposal, aiCall: call?.outcome === "ok" ? call : undefined };
     });
   }
