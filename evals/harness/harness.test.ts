@@ -1,5 +1,5 @@
 /**
- * Harness validation: the known-correct answer passes, doing nothing fails.
+ * Harness validation: the known-correct answer passes; doing nothing, or merging everything, fails.
  * Offline: both Matchers are fakes, so no AI call is made.
  */
 import { describe, expect, it } from "vitest";
@@ -32,6 +32,12 @@ const oracleMatcher: Matcher = async (request, problems) => {
 /** Does nothing useful: every Request becomes a new Problem. */
 const nullMatcher: Matcher = async (request) => ({
   match: null,
+  newProblem: { title: request.title, need: request.description },
+});
+
+/** Merges everything: every Request is matched to the first Problem shown, if there is one. */
+const lumpingMatcher: Matcher = async (request, problems) => ({
+  match: problems[0] ? { problemId: problems[0].id, confidence: 1, reason: "lump" } : null,
   newProblem: { title: request.title, need: request.description },
 });
 
@@ -71,7 +77,18 @@ describe("harness validation", () => {
     expect(gate(run, null).passed).toBe(false);
     const verdict = gate(run, oracle);
     expect(verdict.passed).toBe(false);
-    expect(verdict.breaches).toContainEqual(expect.stringContaining("F1"));
+    expect(verdict.breaches).toContainEqual(expect.stringContaining("Missed matches"));
+    expect(gate(run, null).breaches).toContainEqual(expect.stringContaining("Missed matches"));
+  });
+
+  it("fails the 'always match' Matcher on Wrong merges", async () => {
+    const oracle = await asResult(await runEval(oracleMatcher, CASES));
+    const run = await asResult(await runEval(lumpingMatcher, CASES));
+
+    expect(run.replay.precision).toBeLessThan(0.95);
+    const verdict = gate(run, oracle);
+    expect(verdict.passed).toBe(false);
+    expect(verdict.breaches).toContainEqual(expect.stringContaining("Wrong merges"));
   });
 
   it("fails an Evaluator that follows the injection, even with a perfect Matcher", async () => {

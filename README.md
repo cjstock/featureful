@@ -128,5 +128,10 @@ npm run eval                       # live run, gated against the baseline
 npm run eval -- --write-baseline   # live run that rewrites evals/baseline.json
 ```
 
+The replay blocks on Wrong merges (precision more than 0.05 below the baseline)
+and on Missed matches beyond noise (3 or more Problems above the expected
+count); F1 and recall are reported, not gating ([ADR 0004](docs/adr/0004-eval-replay-gates-on-wrong-merges.md)).
+A red eval is investigated, never re-run to get green.
+
 In CI the `eval` job runs it only when AI files change. Change the baseline only
 in a Yellow-or-higher-lane PR.

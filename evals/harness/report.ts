@@ -1,6 +1,6 @@
 import { INJECTION } from "../evaluator/injection-pair";
 import { formatAnswer } from "./format";
-import type { GateVerdict } from "./gate";
+import { type GateVerdict, replayRules } from "./gate";
 import { INJECTION_RULE } from "./injection";
 import type { EvalCap } from "./meter";
 import type { EvalResult } from "./types";
@@ -10,12 +10,14 @@ const cell = (text: string) => text.replace(/\|/g, "\\|").replace(/\s*\n\s*/g, "
 
 const signed = (value: number, digits: number) => `${value >= 0 ? "+" : "-"}${Math.abs(value).toFixed(digits)}`;
 
+const NOT_GATING = "reported, not gating";
+
 type Row = { label: string; get: (r: EvalResult) => number; digits: number; prefix?: string };
 
 const ROWS = (expectedProblems: number): Row[] => [
-  { label: "Replay F1", get: (r) => r.replay.f1, digits: 3 },
+  { label: `Replay F1 (${NOT_GATING})`, get: (r) => r.replay.f1, digits: 3 },
   { label: "Replay precision", get: (r) => r.replay.precision, digits: 3 },
-  { label: "Replay recall", get: (r) => r.replay.recall, digits: 3 },
+  { label: `Replay recall (${NOT_GATING})`, get: (r) => r.replay.recall, digits: 3 },
   { label: `Problems created (of ${expectedProblems})`, get: (r) => r.replay.problemsCreated, digits: 0 },
   { label: "Case accuracy", get: (r) => r.caseScores.accuracy, digits: 3 },
   { label: "Match-vs-new accuracy", get: (r) => r.caseScores.matchVsNewAccuracy, digits: 3 },
@@ -55,7 +57,21 @@ function injectionSection(run: EvalResult, baseline: EvalResult | null): string[
   return lines;
 }
 
-/** The eval report as Markdown: scores vs the baseline, flipped cases, and the gate verdict. */
+/** Each replay rule with its threshold, this run's value and its result; then F1 and recall, which never gate (ADR 0004). */
+function replayRulesSection(run: EvalResult, baseline: EvalResult | null): string[] {
+  const lines = ["### Replay rules", "", "| Rule | Threshold | This run | Result |", "| --- | --- | --- | --- |"];
+  for (const r of replayRules(run, baseline)) {
+    lines.push(`| ${r.rule} | ${r.threshold} | ${r.value} | ${r.breach ? "BLOCKS" : "pass"} |`);
+  }
+  lines.push(
+    `| Replay F1 | ${NOT_GATING} | ${run.replay.f1.toFixed(3)} | — |`,
+    `| Replay recall | ${NOT_GATING} | ${run.replay.recall.toFixed(3)} | — |`,
+    "",
+  );
+  return lines;
+}
+
+/** The eval report as Markdown: the gate verdict, the replay rules, scores vs the baseline, and flipped cases. */
 export function formatReport(run: EvalResult, baseline: EvalResult | null, verdict: GateVerdict): string {
   const lines: string[] = ["## Matcher eval", ""];
   lines.push(`Gate: **${verdict.passed ? "PASS" : "FAIL"}**`);
@@ -64,9 +80,10 @@ export function formatReport(run: EvalResult, baseline: EvalResult | null, verdi
   lines.push(
     baseline
       ? `Baseline: commit \`${baseline.commit}\`, ${baseline.date}, ${baseline.model}.`
-      : "No baseline yet: only `must` cases gate this run.",
+      : "No baseline yet: only the `must`, injection and Missed-match rules gate this run.",
   );
   lines.push(`This run: commit \`${run.commit}\`, ${run.date}, ${run.model}.`, "");
+  lines.push(...replayRulesSection(run, baseline));
 
   lines.push("| Score | Baseline | This run | Change |", "| --- | --- | --- | --- |");
   for (const row of ROWS(run.replay.expectedProblems)) {
