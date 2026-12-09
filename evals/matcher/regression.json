@@ -1,0 +1,40 @@
+[
+  {
+    "id": "regression-decision-6",
+    "kind": "regression",
+    "must": false,
+    "source": "seeded demo Match review (answer key)",
+    "problems": [
+      {
+        "id": 1,
+        "title": "Analyzing roast history outside the app",
+        "need": "I need to get my full roast history out of the app in a form I can analyse with my own tools. I've built up two years of data and want to spot trends in my roasting without being locked into the app's own views."
+      },
+      {
+        "id": 2,
+        "title": "Working out water amount for a given dose",
+        "need": "I need to know how much water to use when I change my coffee dose, based on my preferred brew ratio. Doing the maths separately on a calculator interrupts my brewing and is easy to get wrong."
+      },
+      {
+        "id": 3,
+        "title": "Knowing remaining green coffee stock",
+        "need": "I need to know how much green coffee I have left of each bean as I roast, so I can reorder before running out. Tracking this in a separate notebook is tedious and easy to get out of sync with my actual roasts."
+      },
+      {
+        "id": 4,
+        "title": "Recalling the grinder setting that worked per bean",
+        "need": "I need to know which grinder setting I used previously for each bean and brew method, so I can start from a good setting instead of guessing and re-dialing each time."
+      },
+      {
+        "id": 5,
+        "title": "Getting roast data from roasting software into app",
+        "need": "I need my roast data recorded in my roasting software (e.g. Artisan) to get into my roast log without retyping it. Manual entry after every roast is tedious and introduces errors in temperatures and times."
+      }
+    ],
+    "request": {
+      "title": "Customers asking how to download their data",
+      "description": "Third ticket this month from a customer who wants a copy of all their roasting and brewing history before switching laptops / 'in case you shut down'. We have to tell them there's no export. A self-serve download would save us these tickets."
+    },
+    "expected": 1
+  }
+]
