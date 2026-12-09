@@ -1,6 +1,6 @@
-# Boundary notes are cut: the ablation showed no gain over Matching examples
+# Boundary notes are cut: no evidence of benefit on these cases, at +31% cost; the ablation hit its ceiling
 
-**Decided by rule overnight (2026-11-18); the human may overturn.** This amends step 3 of [ADR 0002](0002-matcher-learns-from-pm-reviews-in-prompt.md)'s path to scale ("Problem boundary notes, adopted in the first version"). Boundary notes are no longer adopted. The Matcher learns the PM's lines from Matching examples, and Regression cases keep those lines in place.
+**Accepted by the human (2026-12-09).** This amends step 3 of [ADR 0002](0002-matcher-learns-from-pm-reviews-in-prompt.md)'s path to scale ("Problem boundary notes, adopted in the first version"). Boundary notes are no longer adopted. The Matcher learns the PM's lines from Matching examples, and Regression cases keep those lines in place.
 
 ## The test (historical)
 
@@ -39,7 +39,7 @@ The ablation run cost $0.5046 for 60 AI calls (cap: 60 calls or $1.00 per run). 
 
 ## Decision
 
-**Cut.** The margin of (c) over (b) was +0 on both runs, short of the +2 the rule needs. Notes made each Request about 31% dearer than examples alone ($0.01086 vs $0.00830). They also cost a background writer call per affected Problem on every Move or Split, and they rewrite a PM-facing text that no PM accepted. Following the answer to the wayfinder ticket, nothing unmeasured replaces them. The writer, the Matcher's Boundary-note prompt section, the editor, the background distillation and the `boundary_note` column all go. "Boundary note" leaves the glossary. A guidelines document could return later only by passing the same test.
+**Cut: no evidence of benefit on these cases, at +31% cost; the ablation hit its ceiling.** The margin of (c) over (b) was +0 on both runs, short of the +2 the rule needs. That is not evidence that notes don't help: arm (a), with no help at all, already scored 8/8 and 7/8, so these cases couldn't show a gain (see "What this can't tell you"). Notes made each Request about 31% dearer than examples alone ($0.01086 vs $0.00830). They also cost a background writer call per affected Problem on every Move or Split, and they rewrite a PM-facing text that no PM accepted. Following the answer to the wayfinder ticket, nothing unmeasured replaces them. The writer, the Matcher's Boundary-note prompt section, the editor, the background distillation and the `boundary_note` column all go. "Boundary note" leaves the glossary. A guidelines document could return later only by passing the same test.
 
 ## What was removed, and how to bring it back
 
